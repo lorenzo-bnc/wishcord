@@ -48,8 +48,7 @@ if(isset($_POST["email"]) && isset($_POST["password"]) && isset($_POST["username
             <p>Déjà un compte ? <a href="login.php">Se connecter</a></p>
         </form>
     </main>
-    <footer>
+
     <?php require_once('./includes/footer.php'); ?>
-    </footer>
 </body>
 </html>

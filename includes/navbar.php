@@ -23,9 +23,10 @@ catch(PDOException $error){
 <div id="navbar">
     <div id="side">
         <div id="channel">
-            <a href="private.php" class="channel">
+            <a href="private.php" class="channel" id="private">
                 <img src="./IMG/icon.png" alt="icon" class="channel">
             </a>
+            <hr>
             <a href="private.php" class="channel">
                 <img src="./IMG/icon.png" alt="icon" class="channel">
             </a>

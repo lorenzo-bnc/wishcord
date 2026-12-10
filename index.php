@@ -19,8 +19,6 @@ verifCnx();
         </main>
     </div>
     
-    <footer>
     <?php require_once('./includes/footer.php'); ?>
-    </footer>
 </body>
 </html>

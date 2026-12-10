@@ -48,6 +48,10 @@ div#side{
     height: 95vh;
 }
 div#channel{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
     width: 20%;
 }
 div#private{
@@ -81,12 +85,17 @@ a#settings:hover{
     color: #df1111;
 }
 
+a.channel{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}
+a#private{
+    margin-top: 8px;
+}
 img.channel{
     border-radius: 6px;
-    width: 80%;
-}
-a.channel{
-    padding: 6.7px;
+    width: 55px;
 }
 
 /* FORM */
