@@ -12,7 +12,12 @@ if(
         $champs_a_update = "";
         $flag = [];
 
-        var_dump($_FILES);
+        $file_type = $_FILES["picture"]["type"];
+        $file_name = $_FILES["picture"]["name"];
+
+        echo $file_name;
+        echo $file_type;
+
         exit;
 
         if(isset($_POST['email']) && $_POST['email'] != ""){
