@@ -2,6 +2,10 @@
 include("./libs/lib_auth.php");
 verifCnx();
 
+$payload = getPayloadJWT($_COOKIE['auth']);
+$id_user = $payload["id_user"];
+$pdo = getDB();
+
 if(
     isset($_POST["email"]) ||
     isset($_POST["username"]) ||
@@ -30,15 +34,21 @@ if(
         if(isset($_FILES["picture"])){
             $file_type = $_FILES["picture"]["type"];
             $file_name = $_FILES["picture"]["name"];
+            $file_tmp_name = $_FILES["picture"]["tmp_name"];
 
-
+            $isCorrectFileType = false;
             $file_autorisees = ["JPEG","jpeg","png","PNG","jpg","JPG"];
 
-            $isCorrectFileType = in_array($file_type, $file_autorisees);
+            foreach($file_autorisees as $unType){
+                if($file_type == 'image/'.$unType){
+                    $isCorrectFileType = true;
+                }
+            }
 
             if($isCorrectFileType){
                 $file_url = "./IMG/uploads/";
-                move_uploaded_file($file_name, $file_url.$file_name);
+                $chemin_complet = $file_url.$file_name;
+                move_uploaded_file($file_tmp_name, $chemin_complet);
             }
             else{
                 exit;

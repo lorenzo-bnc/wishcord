@@ -37,6 +37,13 @@ main.auth{
     width: 100%;
 }
 
+footer{
+    display: flex;
+    background-color: #272727;
+    padding: 2rem;
+    justify-content: center;
+}
+
 /* NAVBAR */
 div#navbar{
     display: flex;
@@ -118,14 +125,4 @@ button{
     border: 1px solid gainsboro;
     padding: 10px;
     background-color: #353535;
-}
-
-
-
-
-footer{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
 }
