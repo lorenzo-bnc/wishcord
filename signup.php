@@ -37,12 +37,15 @@ if(isset($_POST["email"]) && isset($_POST["password"]) && isset($_POST["username
 <body>
     <header style="display: none">
     </header>
-    <main>
+    <main class="auth">
         <form method="POST">
+            <h1>S'inscrire</h1>
             <input type="text" name="username" placeholder="Nom d'utilisateur" required>
             <input type="email" name="email" placeholder="Email" required>
             <input type="password" name="password" placeholder="Mot de passe" required>
             <button type="submit">S'inscrire</button>
+            <hr>
+            <p>Déjà un compte ? <a href="login.php">Se connecter</a></p>
         </form>
     </main>
     <footer>

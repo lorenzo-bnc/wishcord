@@ -33,6 +33,9 @@ main{
     width: 70%;
     height: 100vh;
 }
+main.auth{
+    width: 100%;
+}
 
 /* NAVBAR */
 div#navbar{
