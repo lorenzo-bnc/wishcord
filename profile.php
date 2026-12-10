@@ -12,20 +12,6 @@ if(
         $champs_a_update = "";
         $flag = [];
 
-        $file_type = $_FILES["picture"]["type"];
-        $file_name = $_FILES["picture"]["name"];
-
-        $tab_type = ["JPEG","jpeg","png","PNG","jpg","JPG"];
-
-        $isCorrectFileType = in_array($file_type,$tab_type);
-
-        if($isCorrectFileType){
-            
-        }
-
-
-        exit;
-
         if(isset($_POST['email']) && $_POST['email'] != ""){
             $champs_a_update .= "email = :email,";
             $flag[":email"] = $_POST['email'];
@@ -39,6 +25,24 @@ if(
         if(isset($_POST['username']) && $_POST['username'] != ""){
             $champs_a_update .= "username = :username,";
             $flag[":username"] = $_POST['username'];
+        };
+
+        if(isset($_FILES["picture"])){
+            $file_type = $_FILES["picture"]["type"];
+            $file_name = $_FILES["picture"]["name"];
+
+
+            $file_autorisees = ["JPEG","jpeg","png","PNG","jpg","JPG"];
+
+            $isCorrectFileType = in_array($file_type, $file_autorisees);
+
+            if($isCorrectFileType){
+                $file_url = "./IMG/uploads/";
+                move_uploaded_file($file_name, $file_url.$file_name);
+            }
+
+            $champs_a_update .= "picture_url = :url,";
+            $flag[":url"] = $file_name;
         };
 
         $champs_a_update = rtrim($champs_a_update, ',');
