@@ -64,7 +64,7 @@ if(
             <?php require_once('./includes/navbar.php'); ?>
         </header>
         <main>
-            <form method="POST">
+            <form method="POST" enctype="multipart/form-data">
                 <h1>Modifier vos informations</h1>
                 <input type="email" name="email" placeholder="<?= $dataUser["email"] ?>">
                 <input type="text" name="username" placeholder="<?= $dataUser["username"] ?>">
