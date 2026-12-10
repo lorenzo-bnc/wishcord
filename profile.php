@@ -40,6 +40,9 @@ if(
                 $file_url = "./IMG/uploads/";
                 move_uploaded_file($file_name, $file_url.$file_name);
             }
+            else{
+                exit;
+            }
 
             $champs_a_update .= "picture_url = :url,";
             $flag[":url"] = $file_name;
