@@ -51,7 +51,7 @@ catch(PDOException $error){
     </div>
     <div id="profile">
         <div id="info">
-            <img src="<?= $dataUser["picture_url"] ?>" alt="user_picture" id="user"/>
+            <img src="./IMG/uploads/<?= $dataUser["picture_url"] ?>" alt="user_picture" id="user"/>
             <div>
                 <p><strong><?= $dataUser["username"] ?></strong></p>
                 <p>Connecté</p>
