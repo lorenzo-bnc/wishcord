@@ -5,11 +5,15 @@ verifCnx();
 if(
     isset($_POST["email"]) ||
     isset($_POST["username"]) ||
-    isset($_POST["password"])
+    isset($_POST["password"]) ||
+    isset($_FILES["picture"]) 
 ){
     try{
         $champs_a_update = "";
         $flag = [];
+
+        var_dump($_FILES["picture"]);
+        exit;
 
         if(isset($_POST['email']) && $_POST['email'] != ""){
             $champs_a_update .= "email = :email,";
@@ -65,6 +69,7 @@ if(
                 <input type="email" name="email" placeholder="<?= $dataUser["email"] ?>">
                 <input type="text" name="username" placeholder="<?= $dataUser["username"] ?>">
                 <input type="password" name="password" placeholder="*********">
+                <input type="file" name="picture">
                 <button type="submit">Enregistrer</button>
             </form>
         </main>
