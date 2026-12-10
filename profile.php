@@ -15,8 +15,14 @@ if(
         $file_type = $_FILES["picture"]["type"];
         $file_name = $_FILES["picture"]["name"];
 
-        echo $file_name;
-        echo $file_type;
+        $tab_type = ["JPEG","jpeg","png","PNG","jpg","JPG"];
+
+        $isCorrectFileType = in_array($file_type,$tab_type);
+
+        if($isCorrectFileType){
+            
+        }
+
 
         exit;
 
