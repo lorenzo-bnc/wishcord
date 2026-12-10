@@ -83,7 +83,7 @@ if(isset($_POST["email"]) && isset($_POST["password"])){
         </form>
     </main>
     <footer>
-
+    <?php require_once('./includes/footer.php'); ?>
     </footer>
 </body>
 </html>
