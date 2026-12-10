@@ -119,3 +119,13 @@ button{
     padding: 10px;
     background-color: #353535;
 }
+
+
+
+
+footer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
