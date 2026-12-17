@@ -1,6 +1,7 @@
 <?php
 include("./libs/lib_auth.php");
 verifCnx();
+
 ?>
 
 <!DOCTYPE html>
@@ -15,7 +16,10 @@ verifCnx();
             <?php require_once('./includes/navbar.php'); ?>
         </header>
         <main>
-
+            <form method="POST">
+                <input type="text" name="message">
+                <button type="submit" onclick="addMessage()">Envoyer</button>
+            </form>
         </main>
     </div>
     
