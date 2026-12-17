@@ -51,7 +51,7 @@ if(
                 move_uploaded_file($file_tmp_name, $chemin_complet);
             }
             else{
-                exit;
+                addLog("Mauvais type de fichier", "WARN");
             }
 
             $champs_a_update .= "picture_url = :url,";
