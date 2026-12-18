@@ -1,6 +1,6 @@
 <?php
-include('./libs/lib_bdd.php');
-include('./libs/lib_log.php');
+include_once('./libs/lib_bdd.php');
+include_once('./libs/lib_log.php');
 
 if(isset($_POST["email"]) && isset($_POST["password"]) && isset($_POST["username"])){
     try{

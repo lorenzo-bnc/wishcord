@@ -1,7 +1,7 @@
 <?php
-include("./libs/lib_bdd.php");
-include("./libs/lib_token.php");
-include("./libs/lib_log.php");
+include_once("./libs/lib_bdd.php");
+include_once("./libs/lib_token.php");
+include_once("./libs/lib_log.php");
 
 if(isset($_COOKIE['auth'])){
    if(checkJWT($_COOKIE['auth'])){

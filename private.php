@@ -1,6 +1,6 @@
 <?php
-    include("./libs/lib_auth.php");
-    include("./libs/lib_log.php");
+    include_once("./libs/lib_auth.php");
+    include_once("./libs/lib_log.php");
     verifCnx();
 
     if(isset($_POST["message"])){
@@ -16,7 +16,6 @@
                 ":idSender" => $id_user,
                 ":contenu" => $message,
             ]);
-            echo "true";
         }
         catch(PDOException $error){
             addLog($error->getMessage(), "WARN");

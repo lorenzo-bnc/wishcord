@@ -4,15 +4,29 @@ $id_user = $payload["id_user"];
 $pdo = getDB();
 
 try{
-    $rqt = "SELECT * FROM users WHERE id_user = :id_user";
+    $rqt = "SELECT * 
+        FROM users
+        WHERE id_user = :id_user";
 
     $stmt = $pdo->prepare($rqt);
     $stmt->execute([
         ":id_user" => $id_user
     ]);
 
-    $result = $stmt->fetch(PDO::FETCH_ASSOC);
-    $dataUser = $result;
+    $dataUser = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    $rqt = "SELECT * 
+        FROM joined J
+        INNER JOIN channel C
+            ON J.id_channel = C.id_channel
+        WHERE J.id_user = :id_user";
+
+    $stmt = $pdo->prepare($rqt);
+    $stmt->execute([
+        ":id_user" => $id_user
+    ]);
+
+    $channelUser = $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 catch(PDOException $error){
     addLog($error->getMessage(), "WARN");
@@ -27,22 +41,21 @@ catch(PDOException $error){
                 <img src="./IMG/icon.png" alt="icon" class="channel">
             </a>
             <hr>
-            <a href="private.php" class="channel">
-                <img src="./IMG/icon.png" alt="icon" class="channel">
-            </a>
-            <a href="private.php" class="channel">
-                <img src="./IMG/icon.png" alt="icon" class="channel">
-            </a>
-            <a href="private.php" class="channel">
-                <img src="./IMG/icon.png" alt="icon" class="channel">
-            </a>
-            <a href="private.php" class="channel">
-                <img src="./IMG/icon.png" alt="icon" class="channel">
-            </a>
-            <a href="private.php" class="channel">
-                <img src="./IMG/icon.png" alt="icon" class="channel">
-            </a>
-            
+
+            <?php
+                if($channelUser != null && count($channelUser) >= 0){
+                    foreach($channelUser as $aChannel){
+                        $id_channel = $aChannel['id_channel'];
+                        $channel_image = $aChannel['image_url'];
+
+                        echo <<<HTML
+                            <a href="channel.php?id={$id_channel}" class="channel">
+                                <img src="{$channel_image}" alt="icon" class="channel">
+                            </a>
+                        HTML;
+                    }
+                }
+            ?>
         </div>
         <hr>
         <div id="private">
